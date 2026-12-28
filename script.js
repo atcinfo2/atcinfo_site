@@ -25,7 +25,7 @@ document.getElementById("emailSubmit").addEventListener("click", () => {
   const message = buildContactMessage();
   if (!message) return;
   const subject = encodeURIComponent("Demande de renseignement - ATC INFO");
-  window.location.href = "mailto:alimo00@gmail.com?cc=directionatcinfo2@gmail.com&subject=" + subject + "&body=" + encodeURIComponent(message);
+  window.location.href = "mailto:directionatcinfo2@gmail.com?cc=alimo00@gmail.com&subject=" + subject + "&body=" + encodeURIComponent(message);
 });
 document.getElementById("contactForm").addEventListener("submit", event => {
   event.preventDefault();
