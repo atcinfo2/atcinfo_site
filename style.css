@@ -195,3 +195,18 @@ h1,h2,h3,h4,h5,h6,
  font-family:'Manrope','Montserrat',Arial,sans-serif!important;
 }
 .secondary-email-label{display:block;margin-top:10px}
+
+/* Bouton menu mobile : icône hamburger à trois barres */
+.menu-toggle{
+ width:44px;height:44px;padding:10px;
+ display:none;flex-direction:column;align-items:center;justify-content:center;
+ gap:5px;border:0;border-radius:8px;background:transparent;cursor:pointer;
+}
+.menu-toggle span{
+ display:block;width:25px;height:2.5px;border-radius:3px;
+ background:var(--navy);transition:transform .2s ease,opacity .2s ease;
+}
+@media(max-width:900px){.menu-toggle{display:flex}}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7.5px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7.5px) rotate(-45deg)}
