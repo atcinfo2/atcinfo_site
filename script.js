@@ -1,5 +1,5 @@
 // CONFIGURATION : remplacez le numéro ci-dessous par le numéro WhatsApp du cabinet.
-const WHATSAPP_NUMBER = ""; // Format international sans + ni espaces, ex. 228XXXXXXXX
+const WHATSAPP_NUMBER = "22891635456"; // Format international sans + ni espaces, ex. 228XXXXXXXX
 
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
