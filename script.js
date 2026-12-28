@@ -15,14 +15,26 @@ document.querySelectorAll(".nav a").forEach(link => link.addEventListener("click
 }));
 document.getElementById("year").textContent = new Date().getFullYear();
 
+function buildContactMessage() {
+  const form = document.getElementById("contactForm");
+  if (!form.reportValidity()) return null;
+  const data = new FormData(form);
+  return ["Bonjour ATC INFO,", "", "Nom : " + data.get("name"), "Téléphone : " + data.get("phone"), "Formation souhaitée : " + data.get("subject"), "", "Message : " + data.get("message")].join("\n");
+}
+document.getElementById("emailSubmit").addEventListener("click", () => {
+  const message = buildContactMessage();
+  if (!message) return;
+  const subject = encodeURIComponent("Demande de renseignement - ATC INFO");
+  window.location.href = "mailto:directionatcinfo2@gmail.com?subject=" + subject + "&body=" + encodeURIComponent(message);
+});
 document.getElementById("contactForm").addEventListener("submit", event => {
   event.preventDefault();
   if (!WHATSAPP_NUMBER) {
     alert("Le formulaire est prêt. Pour activer l'envoi WhatsApp, ajoutez le numéro du cabinet dans le fichier script.js (WHATSAPP_NUMBER).");
     return;
   }
-  const data = new FormData(event.currentTarget);
-  const message = `Bonjour ATC INFO,\n\nJe m'appelle ${data.get("name")}.\nTéléphone : ${data.get("phone")}.\nFormation souhaitée : ${data.get("subject")}.\n\nMessage : ${data.get("message")}`;
+  const message = buildContactMessage();
+  if (!message) return;
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
 });
 
