@@ -123,3 +123,10 @@ body{padding-top:82px}
 .contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.contact-actions .form-submit{margin-top:0}
 .btn-email{width:100%;background:#fff;color:#bd5c18;border:1px solid #e9c7ad}
 @media(max-width:480px){.contact-actions{grid-template-columns:1fr}.software-logo .brand-mark{width:40px;height:40px}}
+
+
+/* Logos SVG originaux des logiciels : fichiers locaux dans assets/logos */
+.software-logo img{display:block;width:52px;height:52px;object-fit:contain}
+.tool-logo-row img{display:block;width:46px;height:46px;object-fit:contain}
+.software-logo .brand-mark{display:none}
+@media(max-width:700px){.software-logo img{width:40px;height:40px}.tool-logo-row img{width:38px;height:38px}}
