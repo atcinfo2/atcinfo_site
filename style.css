@@ -219,3 +219,38 @@ h1,h2,h3,h4,h5,h6,
 .expertise-list li:before{content:"";position:absolute;left:0;top:.58em;width:8px;height:8px;border-radius:50%;background:#ed7a24;box-shadow:0 0 0 4px #ed7a241c}
 .expertise-audience{margin:14px 0 18px;padding:13px 15px;border-left:3px solid #ed7a24;background:#fff7f0;border-radius:0 8px 8px 0;font-size:14px;line-height:1.7}
 @media(max-width:700px){.expertise-list{grid-template-columns:1fr;gap:8px}.expertise-list li{font-size:14px}}
+
+
+/* Section À propos : présentation institutionnelle du cabinet */
+.about-section{padding-top:92px;padding-bottom:96px;background:linear-gradient(180deg,#fff 0%,#fff9f4 100%)}
+.about-heading{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,7vw,100px);align-items:center}
+.about-heading-copy h2{max-width:510px;font:800 clamp(32px,3.8vw,48px)/1.15 Montserrat;color:var(--navy);letter-spacing:-.045em;margin:17px 0 0}
+.about-intro-copy{padding:27px 30px;border:1px solid #f1dfd1;border-left:4px solid #ed7a24;border-radius:4px 14px 14px 4px;background:#fff;box-shadow:0 12px 34px rgba(67,45,29,.045)}
+.about-kicker,.about-mini-label{display:block;color:#d66a1e;font-size:10px;font-weight:800;letter-spacing:.13em;line-height:1.5}
+.about-intro-copy p{margin:12px 0 0;color:#685b52;font-size:15px;line-height:1.9}
+.about-divider{height:1px;background:linear-gradient(90deg,#f0d9c7,transparent);margin:45px 0}
+.about-lower{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(35px,6vw,80px);align-items:start}
+.about-promise{padding:25px 0}
+.about-promise h3{font:800 clamp(23px,2.4vw,30px)/1.25 Montserrat;color:var(--navy);margin:15px 0 12px;max-width:330px}
+.about-promise p{font-size:14px;line-height:1.85;color:var(--muted);max-width:360px;margin:0}
+.about-services{padding:25px 28px 28px;background:#fff;border:1px solid #f1e4da;border-radius:14px;box-shadow:0 14px 36px rgba(67,45,29,.045)}
+.about-services-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:17px;border-bottom:1px solid #f2e8e0;margin-bottom:7px}
+.about-services-count{font-size:10px;letter-spacing:.1em;font-weight:800;color:#9b887a}
+.about-services-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.about-service{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid #f5eee8;color:#5f534b;font-size:13px;line-height:1.6}
+.about-service:nth-last-child(-n+1){border-bottom:0}
+.about-service-number{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:#fff1e6;color:#d96b1b;font-size:10px;font-weight:800}
+@media(max-width:800px){
+ .about-section{padding-top:66px;padding-bottom:70px}
+ .about-heading,.about-lower{grid-template-columns:1fr;gap:25px}
+ .about-heading-copy h2{max-width:600px}
+ .about-intro-copy{padding:22px}
+ .about-divider{margin:30px 0}
+ .about-promise{padding:0}
+ .about-services{padding:22px}
+}
+@media(max-width:540px){
+ .about-services-grid{grid-template-columns:1fr}
+ .about-service{font-size:13px}
+ .about-services-heading{align-items:flex-start;flex-direction:column;gap:6px}
+}
