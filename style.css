@@ -254,3 +254,24 @@ h1,h2,h3,h4,h5,h6,
  .about-service{font-size:13px}
  .about-services-heading{align-items:flex-start;flex-direction:column;gap:6px}
 }
+
+/* À propos et engagement présentés côte à côte */
+.about-heading{grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:stretch}
+.about-heading-copy{display:flex;flex-direction:column;justify-content:center;padding:28px 0}
+.about-heading-copy h2{max-width:540px}
+.about-heading-lead{margin:22px 0 0;color:#d66a1e;font-size:11px;font-weight:800;letter-spacing:.11em;line-height:1.7}
+.about-promise{padding:30px;background:#fff;border:1px solid #f1e4da;border-top:4px solid #ed7a24;border-radius:14px;box-shadow:0 14px 36px rgba(67,45,29,.06)}
+.about-promise h3{max-width:390px}
+.about-promise p{max-width:440px}
+.about-cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:#d66a1e;font-size:13px;font-weight:800;line-height:1.6;text-decoration:none}
+.about-cta span{font-size:19px;transition:transform .2s ease}
+.about-cta:hover span{transform:translateX(4px)}
+.about-intro-copy{margin:28px 0 24px;padding:23px 28px;background:rgba(255,255,255,.72);border:1px solid #f1dfd1;border-left:4px solid #ed7a24;border-radius:4px 12px 12px 4px;box-shadow:none}
+.about-intro-copy p{margin:0}
+.about-services{margin-top:0}
+@media(max-width:800px){
+ .about-heading{grid-template-columns:1fr;gap:18px}
+ .about-heading-copy{padding:0}
+ .about-promise{padding:24px}
+ .about-intro-copy{margin:22px 0}
+}
