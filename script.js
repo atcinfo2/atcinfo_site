@@ -6,12 +6,12 @@ const nav = document.querySelector(".nav");
 menuButton.addEventListener("click", () => {
   const opened = nav.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(opened));
-  menuButton.textContent = opened ? "✕" : "☰";
+  menuButton.textContent = opened ? "Fermer" : "Menu";
 });
 document.querySelectorAll(".nav a").forEach(link => link.addEventListener("click", () => {
   nav.classList.remove("open");
   menuButton.setAttribute("aria-expanded", "false");
-  menuButton.textContent = "☰";
+  menuButton.textContent = "Menu";
 }));
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -24,4 +24,41 @@ document.getElementById("contactForm").addEventListener("submit", event => {
   const data = new FormData(event.currentTarget);
   const message = `Bonjour ATC INFO,\n\nJe m'appelle ${data.get("name")}.\nTéléphone : ${data.get("phone")}.\nFormation souhaitée : ${data.get("subject")}.\n\nMessage : ${data.get("message")}`;
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+});
+
+// En-tête fixe qui se masque en descendant et réapparaît en remontant.
+const siteHeader = document.querySelector(".header");
+let previousScrollY = window.scrollY;
+let scrollTicking = false;
+
+function updateHeaderVisibility() {
+  const currentScrollY = window.scrollY;
+  const scrollingDown = currentScrollY > previousScrollY;
+  if (currentScrollY < 100 || !scrollingDown) {
+    siteHeader.classList.remove("header-hidden");
+  } else if (scrollingDown && currentScrollY > 160 && !nav.classList.contains("open")) {
+    siteHeader.classList.add("header-hidden");
+  }
+  previousScrollY = currentScrollY;
+  scrollTicking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    window.requestAnimationFrame(updateHeaderVisibility);
+    scrollTicking = true;
+  }
+}, { passive: true });
+
+// Les liens d'ancrage tiennent compte de la hauteur de l'en-tête fixe.
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener("click", event => {
+    const target = document.querySelector(anchor.getAttribute("href"));
+    if (!target) return;
+    event.preventDefault();
+    const headerHeight = siteHeader.getBoundingClientRect().height;
+    const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+    window.scrollTo({ top: targetTop, behavior: "smooth" });
+    siteHeader.classList.remove("header-hidden");
+  });
 });
