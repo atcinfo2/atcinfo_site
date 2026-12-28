@@ -91,3 +91,19 @@ body{padding-top:82px}
 .tool-logo-row img{width:100%;height:100%;object-fit:contain}
 .tool-logo-row .letter-logo{font:800 24px Manrope;color:#d96b1b}
 @media(max-width:700px){.software-showcase{height:340px}.software-panel{padding:26px 18px}.software-logos{gap:18px 8px}.software-logo img{width:35px;height:35px}.software-logo strong{font-size:9px}.software-orbit-one{width:290px;height:290px}.software-orbit-two{width:330px;height:330px}.tool-logo-row{gap:15px}.tool-logo-row>span{width:58px;height:58px;padding:13px}}
+
+.brand-mark{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;position:relative;border-radius:11px;box-shadow:0 5px 15px rgba(40,35,30,.12);font-family:Arial,sans-serif;flex:none;overflow:hidden;background:#fff}
+.brand-mark b{font-size:17px;font-weight:900;letter-spacing:-1px;z-index:1}
+.mark-powerbi{background:#f7c928;color:#3c3216}.mark-powerbi i{position:absolute;width:8px;height:24px;background:#fff;right:8px;bottom:7px;box-shadow:-12px 7px 0 -1px #fff}
+.mark-m365{background:linear-gradient(135deg,#f35325,#ffb900 48%,#05a6f0);color:white}
+.mark-excel{background:linear-gradient(135deg,#107c41,#21a366);color:#fff}.mark-word{background:linear-gradient(135deg,#185abd,#41a5ee);color:#fff}
+.mark-powerpoint{background:linear-gradient(135deg,#c43e1c,#f17c4a);color:#fff}.mark-teams{background:linear-gradient(135deg,#464eb8,#8b8cf7);color:#fff}
+.mark-outlook{background:linear-gradient(135deg,#0078d4,#28a8ea);color:#fff}.mark-ai{background:linear-gradient(135deg,#30205f,#7256c9);color:#fff}
+.mark-windows{background:linear-gradient(135deg,#0078d4,#00a4ef);color:#fff}.mark-linux{background:linear-gradient(135deg,#f6c343,#e8a900);color:#252525}.mark-ubuntu{background:linear-gradient(135deg,#e95420,#f58232);color:#fff}
+.software-logo .brand-mark{width:48px;height:48px}.tool-logo-row .brand-mark{width:42px;height:42px;box-shadow:none}
+.contact-detail .detail-icon{font-family:Arial,sans-serif;font-size:22px;font-weight:700}
+.contact-detail strong a{color:inherit;text-decoration:none}.contact-detail strong a:hover{color:var(--blue)}
+.map-link{display:inline-block;margin-top:5px;color:#d96b1b;font-size:10px;font-weight:700;text-decoration:none}
+.contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.contact-actions .form-submit{margin-top:0}
+.btn-email{width:100%;background:#fff;color:#bd5c18;border:1px solid #e9c7ad}
+@media(max-width:480px){.contact-actions{grid-template-columns:1fr}.software-logo .brand-mark{width:40px;height:40px}}
