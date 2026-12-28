@@ -186,3 +186,12 @@ html,body,body *{font-family:'Montserrat',Arial,sans-serif!important}
  .course-image .tool-logo-row>span{width:70px;height:70px;min-width:70px;min-height:70px;padding:10px}
  .course-image.course-icon-image .course-subject-icon{width:116px;height:116px;max-width:116px;max-height:116px;padding:14px}
 }
+
+/* Police des titres restaurée : Manrope (comme la version initiale). Le reste reste en Montserrat. */
+html,body,body *{font-family:'Montserrat',Arial,sans-serif!important}
+h1,h2,h3,h4,h5,h6,
+.hero-title,.section-title,.section-heading h2,.course-content h3,
+.cta-inner h2,.contact-copy h2,.brand-title{
+ font-family:'Manrope','Montserrat',Arial,sans-serif!important;
+}
+.secondary-email-label{display:block;margin-top:10px}
