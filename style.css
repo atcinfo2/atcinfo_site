@@ -210,3 +210,12 @@ h1,h2,h3,h4,h5,h6,
 .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7.5px) rotate(45deg)}
 .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
 .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7.5px) rotate(-45deg)}
+
+
+/* Présentation du cabinet et de ses domaines d'expertise */
+.expertise-subtitle{font-family:'Manrope','Montserrat',Arial,sans-serif;font-size:18px;font-weight:800;color:var(--navy);margin:22px 0 12px}
+.expertise-list{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.expertise-list li{position:relative;padding-left:22px;font-size:14px;line-height:1.65;color:#66574c}
+.expertise-list li:before{content:"";position:absolute;left:0;top:.58em;width:8px;height:8px;border-radius:50%;background:#ed7a24;box-shadow:0 0 0 4px #ed7a241c}
+.expertise-audience{margin:14px 0 18px;padding:13px 15px;border-left:3px solid #ed7a24;background:#fff7f0;border-radius:0 8px 8px 0;font-size:14px;line-height:1.7}
+@media(max-width:700px){.expertise-list{grid-template-columns:1fr;gap:8px}.expertise-list li{font-size:14px}}
