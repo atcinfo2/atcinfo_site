@@ -6,12 +6,12 @@ const nav = document.querySelector(".nav");
 menuButton.addEventListener("click", () => {
   const opened = nav.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(opened));
-  menuButton.textContent = opened ? "Fermer" : "Menu";
+  // L’icône à trois barres est animée par aria-expanded en CSS.
 });
 document.querySelectorAll(".nav a").forEach(link => link.addEventListener("click", () => {
   nav.classList.remove("open");
   menuButton.setAttribute("aria-expanded", "false");
-  menuButton.textContent = "Menu";
+  // Conserve les trois barres du bouton hamburger.
 }));
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -74,3 +74,45 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     siteHeader.classList.remove("header-hidden");
   });
 });
+
+
+/* Animations d'apparition au défilement */
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealGroups = [
+    [".about-heading-copy", ".about-promise"],
+    [".about-intro-copy"],
+    [".about-services-heading", ".about-service"],
+    [".section-heading > div", ".section-heading > p"],
+    [".course-card"],
+    [".statement-grid > div", ".benefit"],
+    [".cta-inner > div", ".cta-inner > a"],
+    [".contact-copy", ".contact-form"],
+    [".contact-detail"],
+    [".footer-brand-block", ".footer-column", ".footer-bottom"]
+  ];
+  revealGroups.forEach((selectors) => {
+    const elements = document.querySelectorAll(selectors.join(","));
+    elements.forEach((element, index) => {
+      if (element.closest(".hero")) return;
+      element.classList.add("scroll-reveal");
+      element.style.setProperty("--reveal-delay", Math.min(index, 5) * 85 + "ms");
+    });
+  });
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    document.querySelectorAll(".scroll-reveal").forEach(element => element.classList.add("is-visible"));
+    return;
+  }
+
+  document.body.classList.add("motion-ready");
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
+
+  document.querySelectorAll(".scroll-reveal").forEach(element => revealObserver.observe(element));
+})();
