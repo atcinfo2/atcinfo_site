@@ -110,3 +110,18 @@
   .hero-visual,.software-showcase{height:330px!important}
   .hero-bottom{margin-top:10px!important}
 }
+
+
+/* Correction renforcée : supprimer le grand vide sous la navigation */
+body{padding-top:82px!important}
+.hero{padding-top:6px!important;padding-bottom:10px!important;min-height:0!important;height:auto!important}
+.hero-grid{min-height:0!important;padding-top:8px!important;padding-bottom:0!important;align-items:center!important}
+.hero-visual,.software-showcase{height:340px!important;min-height:0!important}
+.hero-copy{margin-top:0!important;padding-top:0!important}
+.hero-bottom{margin-top:6px!important}
+@media(max-width:700px){
+ body{padding-top:70px!important}
+ .hero{padding-top:8px!important;padding-bottom:12px!important}
+ .hero-grid{padding-top:0!important;gap:8px!important}
+ .hero-visual,.software-showcase{height:300px!important}
+}
