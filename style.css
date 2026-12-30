@@ -339,3 +339,15 @@ h1,h2,h3,h4,h5,h6,
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .motion-ready .scroll-reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+/* Transitions horizontales façon slides */
+@keyframes atcSlideFromLeft{from{opacity:0;transform:translate3d(-76px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes atcSlideFromRight{from{opacity:0;transform:translate3d(76px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.hero-copy h1{animation:atcSlideFromLeft .95s cubic-bezier(.2,.75,.25,1) .16s both}
+.hero-visual{animation:atcSlideFromRight 1s cubic-bezier(.2,.75,.25,1) .24s both}
+.motion-ready .scroll-reveal.reveal-left{opacity:0;transform:translate3d(-76px,0,0)}
+.motion-ready .scroll-reveal.reveal-right{opacity:0;transform:translate3d(76px,0,0)}
+.motion-ready .scroll-reveal.reveal-left.is-visible,.motion-ready .scroll-reveal.reveal-right.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.motion-ready .tool-logo-row>span.scroll-reveal,.motion-ready .software-logos .software-logo.scroll-reveal{opacity:0;transform:translate3d(42px,0,0) scale(.94);transition:opacity .62s ease,transform .72s cubic-bezier(.2,.75,.25,1);transition-delay:var(--reveal-delay,0ms)}
+.motion-ready .tool-logo-row>span.scroll-reveal.is-visible,.motion-ready .software-logos .software-logo.scroll-reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
+@media(prefers-reduced-motion:reduce){.hero-copy h1,.hero-visual{animation:none!important}}
