@@ -65,3 +65,8 @@
 @media(max-width:800px){.about-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:560px){.about-services{padding:20px!important}.about-services-grid{grid-template-columns:1fr!important;gap:9px!important}.about-service{min-height:0;padding:14px!important}.about-services-heading{flex-direction:column!important;gap:12px!important}.expertise-title{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.about-service,.expertise-icon{transition:none!important}.about-service:hover{transform:none!important}}
+
+/* Logo vectoriel ATC INFO : transparent, lisible sur les fonds clairs et sombres */
+.brand-logo{width:112px!important;height:76px!important;object-fit:contain;filter:none}
+.footer-logo{width:112px!important;height:76px!important;background:transparent!important;padding:0!important;filter:none}
+@media(max-width:700px){.brand-logo{width:94px!important;height:66px!important}.footer-logo{width:104px!important;height:70px!important}}
