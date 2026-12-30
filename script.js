@@ -76,6 +76,46 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 
+
+/* Petits éclats animés autour des grands titres et poussière lumineuse dans l'accueil */
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  const titleSelectors = [
+    '.hero-copy h1',
+    '.about-heading-copy h2',
+    '.about-promise h3',
+    '.section-heading h2',
+    '.course-content h3',
+    '.contact-copy h2',
+    '.cta-inner h2'
+  ];
+
+  titleSelectors.forEach(selector => {
+    document.querySelectorAll(selector).forEach((title, titleIndex) => {
+      if (title.querySelector('.atc-spark-layer')) return;
+      title.classList.add('atc-spark-title');
+      const layer = document.createElement('span');
+      layer.className = 'atc-spark-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 5; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'atc-spark';
+        spark.style.setProperty('--spark-x', (8 + ((i * 37 + titleIndex * 13) % 88)) + '%');
+        spark.style.setProperty('--spark-y', (-8 + ((i * 19) % 32)) + '%');
+        spark.style.setProperty('--spark-size', (3 + (i % 3)) + 'px');
+        spark.style.setProperty('--spark-time', (2.8 + (i % 3) * 0.7) + 's');
+        spark.style.setProperty('--spark-delay', (i * 0.62 + titleIndex * 0.18) + 's');
+        spark.style.setProperty('--spark-distance', (48 + (i % 3) * 24) + 'px');
+        spark.style.setProperty('--spark-drift', ((i % 2 ? 1 : -1) * (8 + i * 3)) + 'px');
+        layer.appendChild(spark);
+      }
+      title.appendChild(layer);
+    });
+  });
+})();
+
 /* Apparitions latérales façon slides au défilement */
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
