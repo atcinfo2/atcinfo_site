@@ -113,7 +113,7 @@
 .statement:after{content:none!important}
 
 /* Titre d'accueil : entrée mot par mot, reflet et soulignement animés */
-.hero-copy h1.titre-anime,.hero-copy h1.titre-anime em{animation:none;background:none;-webkit-text-fill-color:currentColor}
+.titre-anime.titre-anime em{animation:none;background:none;-webkit-text-fill-color:currentColor}
 .titre-anime .mot{display:inline-block;opacity:0;animation:motEntree .8s cubic-bezier(.2,1.4,.35,1) forwards;animation-delay:calc(var(--i)*.14s + .15s)}
 .titre-anime em .mot{-webkit-text-fill-color:transparent;background:linear-gradient(100deg,#d96317 20%,#f39a4a 40%,#ffd29a 50%,#e8751c 62%,#d96317 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;padding-bottom:.08em;animation:motEntree .8s cubic-bezier(.2,1.4,.35,1) forwards,motReflet 4s ease-in-out infinite;animation-delay:calc(var(--i)*.14s + .15s),calc(var(--i)*.14s + 1.4s)}
 .titre-anime em{position:relative;display:inline-block}
@@ -122,3 +122,13 @@
 @keyframes motReflet{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}
 @keyframes motTrait{to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.titre-anime .mot{opacity:1;animation:none!important}.titre-anime em:after{animation:none;transform:none}}
+
+/* Animation des titres déclenchée à l'affichage */
+.titre-anime .mot,.titre-anime em:after{animation-play-state:paused!important}
+.titre-anime.vu .mot,.titre-anime.vu em:after{animation-play-state:running!important}
+.hero-copy h1.titre-anime{animation:none}
+.statement .titre-anime em .mot{background-image:linear-gradient(100deg,#ffe3c7 20%,#fff 50%,#ffe3c7 80%)}
+.statement .titre-anime em:after{background:#ffe3c7}
+
+/* Bloc des outils centré en hauteur par rapport au texte d'accueil */
+@media(min-width:701px){.hero-grid>.hero-visual{align-self:center!important}}

@@ -41,25 +41,35 @@
   });
 })();
 
-/* Titre d'accueil : chaque mot reçoit son propre délai d'apparition */
+/* Titres : apparition mot par mot quand ils arrivent à l'écran */
 (() => {
-  const titre = document.querySelector('.hero-copy h1');
-  if (!titre) return;
-  const zones = [titre, titre.querySelector('em')].filter(Boolean);
-  const textes = zones.flatMap(zone => [...zone.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()));
-  textes.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-  let i = 0;
-  textes.forEach(texte => {
-    const morceaux = document.createDocumentFragment();
-    texte.textContent.split(/(\s+)/).filter(Boolean).forEach(partie => {
-      if (!partie.trim()) return morceaux.append(partie);
-      const mot = document.createElement('span');
-      mot.className = 'mot';
-      mot.style.setProperty('--i', i++);
-      mot.textContent = partie;
-      morceaux.append(mot);
+  const titres = document.querySelectorAll('.hero-copy h1,.about-heading-copy h2,.about-promise h3,.expertise-title,.section-heading h2,.statement h2,.cta-band h2,.contact-copy h2');
+  const observateur = 'IntersectionObserver' in window ? new IntersectionObserver(entrees => {
+    entrees.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('vu');
+      observateur.unobserve(e.target);
     });
-    texte.replaceWith(morceaux);
+  }, { threshold: 0.4 }) : null;
+
+  titres.forEach(titre => {
+    const zones = [titre, titre.querySelector('em')].filter(Boolean);
+    const textes = zones.flatMap(zone => [...zone.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()));
+    textes.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    let i = 0;
+    textes.forEach(texte => {
+      const morceaux = document.createDocumentFragment();
+      texte.textContent.split(/( +|\n+)/).filter(Boolean).forEach(partie => {
+        if (!partie.trim()) return morceaux.append(partie);
+        const mot = document.createElement('span');
+        mot.className = 'mot';
+        mot.style.setProperty('--i', i++);
+        mot.textContent = partie;
+        morceaux.append(mot);
+      });
+      texte.replaceWith(morceaux);
+    });
+    titre.classList.add('titre-anime');
+    observateur ? observateur.observe(titre) : titre.classList.add('vu');
   });
-  titre.classList.add('titre-anime');
 })();
