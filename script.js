@@ -153,11 +153,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     return;
   }
   document.body.classList.add('motion-ready');
-  const observer = new IntersectionObserver((entries, obs) => {
+  const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      obs.unobserve(entry.target);
+      // Réinitialise l'état hors écran : l'apparition se rejoue à chaque passage.
+      entry.target.classList.toggle('is-visible', entry.isIntersecting);
     });
   }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
