@@ -90,48 +90,13 @@
 @media(prefers-reduced-motion:reduce){.atc-watermark{transform:translateY(-50%)}}
 
 
-/* Réglage de l'espace supérieur de l'accueil : contenu remonté sous le menu */
-.hero{
-  padding:30px 0 18px!important;
-  min-height:0!important;
-}
-.hero-grid{
-  min-height:390px!important;
-  align-items:center!important;
-  gap:42px!important;
-}
-.hero-visual,.software-showcase{
-  height:390px!important;
-}
+
+/* Accueil : alignement net et palette harmonisée avec la navigation */
+.header{background:linear-gradient(115deg,#fffdfb 0%,#fff8f2 65%,#fff1e5 100%)!important;border-bottom:1px solid rgba(237,122,36,.10)!important}
+.hero{margin:0!important;padding:18px 0 24px!important;min-height:0!important;height:auto!important;background:linear-gradient(115deg,#fffdfb 0%,#fff8f2 65%,#fff1e5 100%)!important}
+.hero-grid{margin:0 auto!important;padding:0!important;min-height:0!important;align-items:start!important;gap:42px!important}
+.hero-copy{margin:0!important;padding:16px 0 0!important;align-self:start!important}
+.hero-copy h1{margin-top:16px!important}
+.hero-visual,.software-showcase{height:360px!important;min-height:0!important;margin-top:0!important}
 .hero-bottom{margin-top:12px!important}
-@media(max-width:700px){
-  .hero{padding:24px 0 16px!important}
-  .hero-grid{min-height:0!important;gap:12px!important}
-  .hero-visual,.software-showcase{height:330px!important}
-  .hero-bottom{margin-top:10px!important}
-}
-
-
-/* Correction renforcée : supprimer le grand vide sous la navigation */
-body{padding-top:82px!important}
-.hero{padding-top:6px!important;padding-bottom:10px!important;min-height:0!important;height:auto!important}
-.hero-grid{min-height:0!important;padding-top:8px!important;padding-bottom:0!important;align-items:center!important}
-.hero-visual,.software-showcase{height:340px!important;min-height:0!important}
-.hero-copy{margin-top:0!important;padding-top:0!important}
-.hero-bottom{margin-top:6px!important}
-@media(max-width:700px){
- body{padding-top:70px!important}
- .hero{padding-top:8px!important;padding-bottom:12px!important}
- .hero-grid{padding-top:0!important;gap:8px!important}
- .hero-visual,.software-showcase{height:300px!important}
-}
-
-
-/* Accueil : marge et padding supérieurs à zéro, sans passer sous le menu fixe */
-.hero{margin-top:0!important;padding-top:0!important}
-.hero-grid{margin-top:0!important;padding-top:0!important;transform:none!important}
-.hero-copy{margin-top:0!important;padding-top:0!important}
-@media(max-width:700px){
- .hero{margin-top:0!important;padding-top:0!important}
- .hero-grid{margin-top:0!important;padding-top:0!important}
-}
+@media(max-width:700px){.hero{padding:12px 0 18px!important}.hero-grid{gap:10px!important}.hero-copy{padding-top:8px!important}.hero-visual,.software-showcase{height:300px!important}}
