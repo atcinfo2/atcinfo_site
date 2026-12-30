@@ -76,43 +76,49 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 
-/* Animations d'apparition au défilement */
+/* Apparitions latérales façon slides au défilement */
 (() => {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const revealGroups = [
-    [".about-heading-copy", ".about-promise"],
-    [".about-intro-copy"],
-    [".about-services-heading", ".about-service"],
-    [".section-heading > div", ".section-heading > p"],
-    [".course-card"],
-    [".statement-grid > div", ".benefit"],
-    [".cta-inner > div", ".cta-inner > a"],
-    [".contact-copy", ".contact-form"],
-    [".contact-detail"],
-    [".footer-brand-block", ".footer-column", ".footer-bottom"]
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const groups = [
+    { selector: '.about-heading-copy', side: 'left' },
+    { selector: '.about-promise', side: 'right' },
+    { selector: '.about-intro-copy', side: 'left' },
+    { selector: '.about-services-heading', side: 'left' },
+    { selector: '.about-service', side: 'right', delay: 65 },
+    { selector: '.section-heading > div', side: 'left' },
+    { selector: '.section-heading > p', side: 'right' },
+    { selector: '.course-card', side: 'left', delay: 100 },
+    { selector: '.tool-logo-row > span', side: 'right', delay: 90 },
+    { selector: '.software-logos .software-logo', side: 'right', delay: 75 },
+    { selector: '.statement-grid > div', side: 'left', delay: 80 },
+    { selector: '.benefit', side: 'right', delay: 70 },
+    { selector: '.cta-inner > div', side: 'left' },
+    { selector: '.cta-inner > a', side: 'right' },
+    { selector: '.contact-copy', side: 'left' },
+    { selector: '.contact-form', side: 'right' },
+    { selector: '.contact-detail', side: 'left', delay: 70 },
+    { selector: '.footer-brand-block', side: 'left' },
+    { selector: '.footer-column', side: 'right', delay: 70 },
+    { selector: '.footer-bottom', side: 'left' }
   ];
-  revealGroups.forEach((selectors) => {
-    const elements = document.querySelectorAll(selectors.join(","));
-    elements.forEach((element, index) => {
-      if (element.closest(".hero")) return;
-      element.classList.add("scroll-reveal");
-      element.style.setProperty("--reveal-delay", Math.min(index, 5) * 85 + "ms");
+  groups.forEach(group => {
+    document.querySelectorAll(group.selector).forEach((element, index) => {
+      if (element.closest('.hero')) return;
+      element.classList.add('scroll-reveal', 'reveal-' + group.side);
+      element.style.setProperty('--reveal-delay', Math.min(index, 6) * (group.delay || 0) + 'ms');
     });
   });
-
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    document.querySelectorAll(".scroll-reveal").forEach(element => element.classList.add("is-visible"));
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('is-visible'));
     return;
   }
-
-  document.body.classList.add("motion-ready");
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+  document.body.classList.add('motion-ready');
+  const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
+      entry.target.classList.add('is-visible');
+      obs.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
-
-  document.querySelectorAll(".scroll-reveal").forEach(element => revealObserver.observe(element));
+  }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
 })();
