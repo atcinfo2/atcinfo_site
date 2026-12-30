@@ -100,3 +100,11 @@
 .hero-visual,.software-showcase{height:360px!important;min-height:0!important;margin-top:0!important}
 .hero-bottom{margin-top:12px!important}
 @media(max-width:700px){.hero{padding:12px 0 18px!important}.hero-grid{gap:10px!important}.hero-copy{padding-top:8px!important}.hero-visual,.software-showcase{height:300px!important}}
+
+/* Le halo est décoratif : il ne doit pas prendre de place dans la page */
+.hero>.hero-glow{position:absolute;z-index:0;pointer-events:none}
+
+/* Même fond pour la navbar et l'accueil : dégradé horizontal, sans ligne de séparation */
+:root{--fond-accueil:linear-gradient(90deg,#fffdfb 0%,#fff8f2 65%,#fff1e5 100%)}
+.header,.hero{background:var(--fond-accueil)!important}
+.header,.header:not(.header-hidden){border-bottom:0!important;box-shadow:none}
