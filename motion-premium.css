@@ -43,3 +43,25 @@
 @media(hover:none){.atc-pointer-glow:before{display:none}.btn-primary{animation:none}}
 @media(max-width:700px){.atc-particle:nth-child(even){display:none}.btn-primary{animation:none}}
 @media(prefers-reduced-motion:reduce){.hero-copy h1 em,.about-heading-copy h2 em,.section-heading h2 em,.contact-copy h2 em,.statement h2 em,.btn-primary,.atc-particle-field,.section-tag:after,.eyebrow:after{animation:none!important}.atc-pointer-glow:before{display:none}}
+
+
+/* Domaines d'expertise : vitrine premium, sans numérotation */
+.about-services{padding:clamp(24px,3vw,38px)!important;background:linear-gradient(145deg,#fff 0%,#fffaf6 100%)!important;border:1px solid #f1dfd1!important;box-shadow:0 22px 60px rgba(80,48,25,.09),0 3px 12px rgba(237,122,36,.045)!important;overflow:hidden}
+.about-services:after{content:"";position:absolute;right:-95px;top:-110px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(237,122,36,.13),transparent 70%);pointer-events:none}
+.about-services-heading{position:relative;z-index:1;align-items:flex-start!important;padding-bottom:22px!important;margin-bottom:14px!important}
+.about-services-heading>div{max-width:650px}
+.expertise-title{margin:12px 0 8px;color:var(--navy);font:800 clamp(21px,2.3vw,29px)/1.22 Montserrat,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.expertise-intro{margin:0;color:#78695f;font-size:13px;line-height:1.75;max-width:590px}
+.about-services-count{flex:none;margin-top:3px;padding:8px 12px;border-radius:99px;background:#fff0e4;color:#d66a1e;font-size:9px;letter-spacing:.12em;font-weight:900}
+.about-services-grid{position:relative;z-index:1;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.about-service{position:relative;display:flex;align-items:flex-start;gap:14px;padding:17px 16px!important;border:1px solid #f2e8e0!important;border-radius:13px;background:rgba(255,255,255,.88);color:#51443b!important;min-height:102px;transition:transform .3s cubic-bezier(.2,.75,.25,1),border-color .3s,box-shadow .3s,background .3s!important}
+.about-service:nth-last-child(-n+1){border-bottom:1px solid #f2e8e0!important}
+.expertise-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#fff0e3,#ffe1c8);color:#d9681c;font:800 21px/1 Manrope,sans-serif;box-shadow:inset 0 0 0 1px rgba(237,122,36,.09);transition:transform .3s,background .3s,color .3s}
+.expertise-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.expertise-copy strong{font:800 13px/1.45 Montserrat,sans-serif;color:#30271f}
+.expertise-copy small{font:500 11px/1.65 Montserrat,sans-serif;color:#817268}
+.about-service:hover{transform:translateY(-5px)!important;border-color:#f2bd91!important;background:#fff!important;box-shadow:0 14px 30px rgba(91,55,29,.09)!important}
+.about-service:hover .expertise-icon{transform:rotate(-7deg) scale(1.08);background:linear-gradient(145deg,#ed7a24,#f5a15c);color:#fff}
+@media(max-width:800px){.about-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){.about-services{padding:20px!important}.about-services-grid{grid-template-columns:1fr!important;gap:9px!important}.about-service{min-height:0;padding:14px!important}.about-services-heading{flex-direction:column!important;gap:12px!important}.expertise-title{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.about-service,.expertise-icon{transition:none!important}.about-service:hover{transform:none!important}}
