@@ -121,6 +121,11 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const groups = [
     { selector: '.about-heading-copy', side: 'left' },
+    { selector: '.software-panel', side: 'right' },
+    { selector: '.float-card', side: 'right', delay: 120 },
+    { selector: '.expertise-list li', side: 'left', delay: 55 },
+    { selector: '.expertise-audience', side: 'right' },
+    { selector: '.about-services', side: 'right' },
     { selector: '.about-promise', side: 'right' },
     { selector: '.about-intro-copy', side: 'left' },
     { selector: '.about-services-heading', side: 'left' },
