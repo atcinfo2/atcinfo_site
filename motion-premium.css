@@ -125,3 +125,13 @@ body{padding-top:82px!important}
  .hero-grid{padding-top:0!important;gap:8px!important}
  .hero-visual,.software-showcase{height:300px!important}
 }
+
+
+/* Accueil : marge et padding supérieurs à zéro, sans passer sous le menu fixe */
+.hero{margin-top:0!important;padding-top:0!important}
+.hero-grid{margin-top:0!important;padding-top:0!important;transform:none!important}
+.hero-copy{margin-top:0!important;padding-top:0!important}
+@media(max-width:700px){
+ .hero{margin-top:0!important;padding-top:0!important}
+ .hero-grid{margin-top:0!important;padding-top:0!important}
+}
