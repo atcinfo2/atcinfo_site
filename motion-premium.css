@@ -1,0 +1,45 @@
+/* ATC INFO — Pack motion premium : typographie vivante, halos et interactions */
+@keyframes atcTextRise{0%{opacity:0;transform:translate3d(0,24px,0);filter:blur(7px)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes atcTextShimmer{0%,65%,100%{background-position:220% 0}82%{background-position:-120% 0}}
+@keyframes atcUnderline{0%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+@keyframes atcOrbit{to{transform:rotate(360deg)}}
+@keyframes atcParticleRise{0%{opacity:0;transform:translate3d(0,24px,0) scale(.4)}15%{opacity:.85}85%{opacity:.7}100%{opacity:0;transform:translate3d(var(--drift,18px),-105px,0) scale(0)}}
+@keyframes atcCardGlow{0%,100%{opacity:.24}50%{opacity:.72}}
+@keyframes atcButtonPulse{0%,100%{box-shadow:0 8px 22px rgba(237,122,36,.18)}50%{box-shadow:0 10px 34px rgba(237,122,36,.36),0 0 0 6px rgba(237,122,36,.055)}}
+@keyframes atcWordFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.hero-copy h1,.about-heading-copy h2,.about-promise h3,.section-heading h2,.contact-copy h2,.cta-inner h2,.statement h2{text-wrap:balance}
+.hero-copy h1 em,.about-heading-copy h2 em,.section-heading h2 em,.contact-copy h2 em,.statement h2 em{background:linear-gradient(100deg,#d96317 5%,#f39a4a 38%,#ffc987 50%,#e8751c 67%,#d96317 95%);background-size:230% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:atcTextShimmer 6.5s ease-in-out 1s infinite}
+.section-tag,.eyebrow{position:relative}
+.section-tag:after,.eyebrow:after{content:"";display:block;position:absolute;left:0;bottom:-7px;width:42px;height:2px;border-radius:9px;background:linear-gradient(90deg,#ed7a24,rgba(237,122,36,0));transform:scaleX(0);transform-origin:left;animation:atcUnderline .8s .5s both}
+.course-card,.about-promise,.contact-form,.software-panel{position:relative;isolation:isolate}
+.course-card:before,.about-promise:before,.contact-form:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(125deg,transparent 10%,rgba(243,154,74,.5),transparent 55%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;pointer-events:none;transition:opacity .35s}
+.course-card:hover:before,.about-promise:hover:before,.contact-form:focus-within:before{opacity:1}
+.course-card:after{content:"";position:absolute;z-index:0;inset:auto 12% -14px;height:22px;border-radius:50%;background:rgba(237,122,36,.16);filter:blur(18px);opacity:0;transition:opacity .35s}
+.course-card:hover:after{opacity:1}
+.btn-primary{animation:atcButtonPulse 4.8s ease-in-out 2s infinite}
+.btn-primary:hover{animation:none}
+.hero-visual .software-orbit-one{animation:atcGlowPulse 7s ease-in-out infinite,atcOrbit 42s linear infinite}
+.software-orbit-two{animation:atcGlowPulse 9s ease-in-out 1s infinite,atcOrbit 58s linear infinite reverse}
+.software-logo{transform-origin:center;transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s}
+.software-logo:hover{filter:drop-shadow(0 10px 12px rgba(208,103,31,.18))}
+.about-service{position:relative;overflow:hidden}
+.about-service:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,#ed7a24,#ffc17f);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.about-service:hover:after{transform:scaleX(1)}
+.benefit>span{transition:transform .3s,color .3s}
+.benefit:hover>span{transform:scale(1.25) rotate(-8deg);color:#fff}
+.contact-detail .detail-icon{transition:transform .3s,box-shadow .3s}
+.contact-detail:hover .detail-icon{transform:translateY(-4px) rotate(-5deg);box-shadow:0 8px 20px rgba(237,122,36,.18)}
+/* Halos pilotés par le pointeur, sans gêner les clics */
+.atc-pointer-glow{position:relative;--pointer-x:50%;--pointer-y:50%}
+.atc-pointer-glow:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:radial-gradient(260px circle at var(--pointer-x) var(--pointer-y),rgba(243,154,74,.13),transparent 70%);opacity:0;transition:opacity .25s}
+.atc-pointer-glow:hover:before{opacity:1}
+.atc-pointer-glow>*{position:relative;z-index:1}
+/* Particules discrètes qui flottent dans les zones fortes */
+.atc-particle-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.atc-particle{position:absolute;bottom:8%;left:var(--left);width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffd5a7 35%,#ed7a24 100%);box-shadow:0 0 12px rgba(255,190,125,.65);opacity:0;animation:atcParticleRise var(--duration) ease-in var(--delay) infinite}
+.hero-grid,.hero-bottom{z-index:2}
+.hero:after{z-index:0}
+.statement-grid{z-index:2}
+@media(hover:none){.atc-pointer-glow:before{display:none}.btn-primary{animation:none}}
+@media(max-width:700px){.atc-particle:nth-child(even){display:none}.btn-primary{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-copy h1 em,.about-heading-copy h2 em,.section-heading h2 em,.contact-copy h2 em,.statement h2 em,.btn-primary,.atc-particle-field,.section-tag:after,.eyebrow:after{animation:none!important}.atc-pointer-glow:before{display:none}}
