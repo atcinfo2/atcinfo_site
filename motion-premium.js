@@ -44,11 +44,21 @@
 /* Titres : apparition mot par mot quand ils arrivent à l'écran */
 (() => {
   const titres = document.querySelectorAll('.hero-copy h1,.about-heading-copy h2,.about-promise h3,.expertise-title,.section-heading h2,.statement h2,.cta-band h2,.contact-copy h2');
+  const rejouerTitre = titre => {
+    // Remet les animations mot par mot à leur début avant chaque nouvelle entrée.
+    titre.querySelectorAll('.mot').forEach(mot => { mot.style.animation = 'none'; });
+    const trait = titre.querySelector('em:after');
+    void titre.offsetWidth;
+    titre.querySelectorAll('.mot').forEach(mot => { mot.style.removeProperty('animation'); });
+    titre.classList.add('vu');
+  };
   const observateur = 'IntersectionObserver' in window ? new IntersectionObserver(entrees => {
     entrees.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('vu');
-      observateur.unobserve(e.target);
+      if (e.isIntersecting) {
+        if (!e.target.classList.contains('vu')) rejouerTitre(e.target);
+      } else {
+        e.target.classList.remove('vu');
+      }
     });
   }, { threshold: 0.4 }) : null;
 
