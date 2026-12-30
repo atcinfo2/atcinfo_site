@@ -88,3 +88,25 @@
  .cta-band .atc-watermark{right:-55px;width:180px}
 }
 @media(prefers-reduced-motion:reduce){.atc-watermark{transform:translateY(-50%)}}
+
+
+/* Réglage de l'espace supérieur de l'accueil : contenu remonté sous le menu */
+.hero{
+  padding:30px 0 18px!important;
+  min-height:0!important;
+}
+.hero-grid{
+  min-height:390px!important;
+  align-items:center!important;
+  gap:42px!important;
+}
+.hero-visual,.software-showcase{
+  height:390px!important;
+}
+.hero-bottom{margin-top:12px!important}
+@media(max-width:700px){
+  .hero{padding:24px 0 16px!important}
+  .hero-grid{min-height:0!important;gap:12px!important}
+  .hero-visual,.software-showcase{height:330px!important}
+  .hero-bottom{margin-top:10px!important}
+}
